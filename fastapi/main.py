@@ -11,10 +11,15 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from agents import router as agents_router
+from agents.runtime import (
+    ANTHROPIC_KEY_OVERRIDE,
+    OPUS_MODEL_OVERRIDE,
+    SONNET_MODEL_OVERRIDE,
+)
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -49,6 +54,40 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def anthropic_override_middleware(request: Request, call_next):
+    """
+    Honour FE-stored credential overrides on a per-request basis.
+
+    The Next.js proxy forwards X-Anthropic-Key, X-Anthropic-Opus-Model and
+    X-Anthropic-Sonnet-Model headers when the user has saved those values
+    in the Settings page. We push them into ContextVars so runtime.client()
+    and resolve_model() pick them up without changing the per-router code.
+
+    No headers logged. ContextVars are reset in the finally block so they
+    never leak to subsequent requests.
+    """
+    pairs: list[tuple] = []
+    key = request.headers.get("x-anthropic-key")
+    if key:
+        pairs.append((ANTHROPIC_KEY_OVERRIDE, ANTHROPIC_KEY_OVERRIDE.set(key)))
+    opus = request.headers.get("x-anthropic-opus-model")
+    if opus:
+        pairs.append((OPUS_MODEL_OVERRIDE, OPUS_MODEL_OVERRIDE.set(opus)))
+    sonnet = request.headers.get("x-anthropic-sonnet-model")
+    if sonnet:
+        pairs.append((SONNET_MODEL_OVERRIDE, SONNET_MODEL_OVERRIDE.set(sonnet)))
+    try:
+        return await call_next(request)
+    finally:
+        # Reset in reverse order to restore the default contextvar state.
+        for var, token in reversed(pairs):
+            try:
+                var.reset(token)
+            except Exception:  # pragma: no cover
+                pass
+
 
 app.include_router(agents_router, prefix="/v1/agents", tags=["agents"])
 

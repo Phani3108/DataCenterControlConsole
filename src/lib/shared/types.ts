@@ -164,9 +164,11 @@ export interface DebateResult<TDecision = unknown> {
 // Preset
 // ---------------------------------------------------------------------------
 
+export type ModuleId = "m1" | "m2" | "m3" | "m4" | "m5" | "m6" | "m7" | "m8" | "m9";
+
 export interface DemoPreset<TInput = unknown> {
   id: string;
-  module: "m1" | "m2" | "m3" | "m4";
+  module: ModuleId;
   title: string;
   description: string;
   input: TInput;

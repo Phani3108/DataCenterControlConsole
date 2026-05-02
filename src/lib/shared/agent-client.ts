@@ -22,9 +22,24 @@ export async function* callAgent(
   body: unknown,
   signal?: AbortSignal,
 ): AsyncGenerator<AgentEvent, void, unknown> {
+  // Lazy import to avoid pulling integrations module into pure-server bundles.
+  let authHeaders: Record<string, string> = {};
+  if (typeof window !== "undefined") {
+    try {
+      const { readAuthHeaders } = await import("@/lib/integrations/use-integrations");
+      authHeaders = readAuthHeaders();
+    } catch {
+      /* integrations module not available — proceed without overrides */
+    }
+  }
+
   const res = await fetch(`/api/agents/${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "text/event-stream",
+      ...authHeaders,
+    },
     body: JSON.stringify(body),
     signal,
   });

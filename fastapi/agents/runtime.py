@@ -25,6 +25,7 @@ import asyncio
 import json
 import logging
 import os
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator, Literal, Sequence, TypeVar
 
@@ -35,19 +36,37 @@ log = logging.getLogger(__name__)
 
 ModelAlias = Literal["opus", "sonnet"]
 
-_client: AsyncAnthropic | None = None
+# Per-request overrides set by the X-Anthropic-* / X-Fastapi-Url headers
+# in main.py middleware. ContextVar is async-safe and isolates per request.
+ANTHROPIC_KEY_OVERRIDE: ContextVar[str | None] = ContextVar("anthropic_key_override", default=None)
+OPUS_MODEL_OVERRIDE: ContextVar[str | None] = ContextVar("opus_model_override", default=None)
+SONNET_MODEL_OVERRIDE: ContextVar[str | None] = ContextVar("sonnet_model_override", default=None)
+
+_default_client: AsyncAnthropic | None = None
 
 
 def client() -> AsyncAnthropic:
-    global _client
-    if _client is None:
-        _client = AsyncAnthropic()  # reads ANTHROPIC_API_KEY from env
-    return _client
+    """Return an Anthropic client that honours the per-request key override."""
+    override = ANTHROPIC_KEY_OVERRIDE.get()
+    if override:
+        # Per-request client — short-lived, no cache. Avoids state pollution
+        # if the same process serves multiple users with different keys.
+        return AsyncAnthropic(api_key=override)
+    global _default_client
+    if _default_client is None:
+        _default_client = AsyncAnthropic()  # reads ANTHROPIC_API_KEY from env
+    return _default_client
 
 
 def resolve_model(alias: ModelAlias) -> str:
     if alias == "opus":
+        override = OPUS_MODEL_OVERRIDE.get()
+        if override:
+            return override
         return os.getenv("ANTHROPIC_OPUS_MODEL", "claude-opus-4-6")
+    override = SONNET_MODEL_OVERRIDE.get()
+    if override:
+        return override
     return os.getenv("ANTHROPIC_SONNET_MODEL", "claude-sonnet-4-6")
 
 

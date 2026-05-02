@@ -104,7 +104,7 @@ export function Hero() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Design, match, run, and govern gigawatts of AI compute.
+              Close the deal. Hold the margin. Ship the gigawatt.
             </Typography>
             <Typography
               variant="h6"
@@ -115,16 +115,16 @@ export function Hero() {
                 textTransform: "none",
                 letterSpacing: 0,
                 fontSize: { xs: "1rem", md: "1.125rem" },
-                maxWidth: 520,
+                maxWidth: 540,
               }}
             >
-              One product. Four modules. Every number cited. Strategy, GTM, operations, and sovereignty for the next 4,000 MW of AI-ready capacity.
+              Nine multi-agent modules across the AI-capacity P&amp;L — RFP to runtime to capex. Every number cited. Every workflow deterministic. Every demo replayable.
             </Typography>
 
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <Button
                 component={Link}
-                href="/m1-site-intelligence?preset=m1-sea-500mw"
+                href="/m2-capacity-matcher?preset=m2-anthropic-b200-40mw"
                 variant="contained"
                 color="primary"
                 size="large"
@@ -140,11 +140,11 @@ export function Hero() {
                   },
                 }}
               >
-                See live demo
+                Run the 40 MW RFP demo
               </Button>
               <Button
                 component="a"
-                href="#architecture"
+                href="#tier-revenue"
                 variant="outlined"
                 color="inherit"
                 size="large"
@@ -157,12 +157,12 @@ export function Hero() {
                   "&:hover": { borderColor: "primary.light" },
                 }}
               >
-                Architecture
+                See the value chain
               </Button>
             </Stack>
 
             <Stack direction="row" spacing={2} sx={{ mt: 5, flexWrap: "wrap", gap: 1 }}>
-              {["SSE multi-agent", "Every number cited", "WCAG 2.1 AA", "Enterprise-ready"].map((tag) => (
+              {["RFP → proposal in <60s", "−12% facility OpEx via cooling", "+14% GPU throughput recovered", "Compliance memo on the first try"].map((tag) => (
                 <Chip
                   key={tag}
                   label={tag}

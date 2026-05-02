@@ -411,6 +411,240 @@
       "fields": ["competitor.reach"]
     },
     {
+      "id": "ashrae-tc99-thermal-2021",
+      "title": "ASHRAE TC 9.9 Thermal Guidelines for Data Processing Environments (5th ed.)",
+      "publisher": "ASHRAE Technical Committee 9.9",
+      "url": "https://www.ashrae.org/technical-resources/bookstore/datacom-series",
+      "accessed": "2026-04-17",
+      "vintage": 2021,
+      "fields": ["m5.inletTempBand", "m5.outletTempBand", "m5.humidityBand"]
+    },
+    {
+      "id": "ashrae-90-4-2022",
+      "title": "ASHRAE 90.4-2022 Energy Standard for Data Centers",
+      "publisher": "ASHRAE",
+      "url": "https://www.ashrae.org/technical-resources/standards-and-guidelines",
+      "accessed": "2026-04-17",
+      "vintage": 2022,
+      "fields": ["m5.mlcMech", "m5.mlcEnergy"]
+    },
+    {
+      "id": "uptime-pue-survey-2024",
+      "title": "Uptime Institute PUE Trends Report 2024",
+      "publisher": "Uptime Institute",
+      "url": "https://uptimeinstitute.com/resources/research-and-reports",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m5.industryPUE", "m5.realisticPUE"]
+    },
+    {
+      "id": "deepmind-cooling-2018",
+      "title": "Safety-first AI for autonomous data centre cooling and industrial control",
+      "publisher": "Google DeepMind",
+      "url": "https://deepmind.google/discover/blog/safety-first-ai-for-autonomous-data-centre-cooling-and-industrial-control/",
+      "accessed": "2026-04-17",
+      "vintage": 2018,
+      "fields": ["m5.coolingEnergyReduction"]
+    },
+    {
+      "id": "schneider-wp-49-pue",
+      "title": "Schneider WP #49 — Calculating Total Cooling Requirements for Data Centers",
+      "publisher": "Schneider Electric",
+      "url": "https://www.se.com/ww/en/download/document/SPD_VAVR-5UDTU5_EN/",
+      "accessed": "2026-04-17",
+      "vintage": 2023,
+      "fields": ["m5.itLoadFactor", "m5.coolingDelta"]
+    },
+    {
+      "id": "schneider-wp-150-airflow",
+      "title": "Schneider WP #150 — Best Practices for Airflow Management",
+      "publisher": "Schneider Electric",
+      "url": "https://www.se.com/ww/en/download/document/SPD_VAVR-7VYUC2_EN/",
+      "accessed": "2026-04-17",
+      "vintage": 2023,
+      "fields": ["m5.bypassPct", "m5.recirculationPct"]
+    },
+    {
+      "id": "ocp-cooling-environments-v1",
+      "title": "Open Compute Project — Advanced Cooling Environments v1",
+      "publisher": "Open Compute Project Foundation",
+      "url": "https://www.opencompute.org/projects/cooling-environments",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m5.dlcCoolant", "m6.rackPowerEnvelope"]
+    },
+    {
+      "id": "ocp-rack-power-2024",
+      "title": "Open Compute Project — Rack & Power Project (Open Rack v3, ORv3)",
+      "publisher": "Open Compute Project Foundation",
+      "url": "https://www.opencompute.org/projects/rack-and-power",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m6.rackPowerEnvelope", "m6.busbar", "m6.phaseConfig"]
+    },
+    {
+      "id": "ieee-1547-2018",
+      "title": "IEEE 1547-2018 Standard for Distributed Energy Resources Interconnection",
+      "publisher": "IEEE Standards Association",
+      "url": "https://standards.ieee.org/ieee/1547/5915/",
+      "accessed": "2026-04-17",
+      "vintage": 2018,
+      "fields": ["m6.gridResponse"]
+    },
+    {
+      "id": "ieee-3006-7-2017",
+      "title": "IEEE 3006.7-2017 — Reliability of Industrial & Commercial Power Systems",
+      "publisher": "IEEE",
+      "url": "https://standards.ieee.org/ieee/3006.7/6357/",
+      "accessed": "2026-04-17",
+      "vintage": 2017,
+      "fields": ["m6.n1Redundancy", "m6.failureProbability"]
+    },
+    {
+      "id": "ms-azure-power-2024",
+      "title": "Microsoft — Reducing Power Consumption with AI-Driven Workload Placement",
+      "publisher": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/group/azure-data/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m6.workloadShifting"]
+    },
+    {
+      "id": "nvidia-dcgm-docs",
+      "title": "NVIDIA Data Center GPU Manager (DCGM) User Guide",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/datacenter/dcgm/latest/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m7.utilization", "m7.smActivity", "m7.thermalThrottle", "m7.eccErrors"]
+    },
+    {
+      "id": "nvidia-mig-userguide",
+      "title": "NVIDIA Multi-Instance GPU (MIG) User Guide",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m7.migPartition"]
+    },
+    {
+      "id": "nvidia-nvlink-arch",
+      "title": "NVIDIA NVLink and NVSwitch Architecture Overview",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/data-center/nvlink/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m7.nvlinkErrors", "m7.collectiveBW"]
+    },
+    {
+      "id": "nvidia-ooda-blog-2024",
+      "title": "NVIDIA Tech Blog — OODA-loop observability for AI factories",
+      "publisher": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m7.oodaLoop"]
+    },
+    {
+      "id": "mlperf-training-v4",
+      "title": "MLPerf Training v4.0 results",
+      "publisher": "MLCommons",
+      "url": "https://mlcommons.org/benchmarks/training/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m7.expectedThroughput", "m7.tokensPerSec"]
+    },
+    {
+      "id": "mitre-attack-v15",
+      "title": "MITRE ATT&CK Enterprise Matrix v15",
+      "publisher": "MITRE Corporation",
+      "url": "https://attack.mitre.org/matrices/enterprise/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.tactic", "m8.technique"]
+    },
+    {
+      "id": "mitre-d3fend-v0-15",
+      "title": "MITRE D3FEND knowledge graph v0.15",
+      "publisher": "MITRE Corporation",
+      "url": "https://d3fend.mitre.org/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.countermeasure"]
+    },
+    {
+      "id": "nist-csf-2-0",
+      "title": "NIST Cybersecurity Framework v2.0",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/cyberframework",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.controlMapping"]
+    },
+    {
+      "id": "nist-sp-800-207-zero-trust",
+      "title": "NIST SP 800-207 Zero Trust Architecture",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-207/final",
+      "accessed": "2026-04-17",
+      "vintage": 2020,
+      "fields": ["m8.zeroTrustPolicy"]
+    },
+    {
+      "id": "aws-guardduty-arch-2024",
+      "title": "AWS GuardDuty Architecture & Detection Categories",
+      "publisher": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.behavioralBaseline", "m8.findingType"]
+    },
+    {
+      "id": "verizon-dbir-2024",
+      "title": "Verizon Data Breach Investigations Report 2024",
+      "publisher": "Verizon",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.attackPattern", "m8.dwellTime"]
+    },
+    {
+      "id": "ms-ai-soc-research-2024",
+      "title": "Microsoft Research — AI-augmented SOC investigation accuracy",
+      "publisher": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/",
+      "accessed": "2026-04-17",
+      "vintage": 2024,
+      "fields": ["m8.investigationLatency", "m8.triageAccuracy"]
+    },
+    {
+      "id": "linaro-construction-benchmark-2025",
+      "title": "Linaro — AI Datacenter Construction Cycle Benchmarks",
+      "publisher": "Linaro Forge",
+      "url": "https://www.linaro.org/",
+      "accessed": "2026-04-17",
+      "vintage": 2025,
+      "fields": ["m9.constructionMonths"]
+    },
+    {
+      "id": "synergy-rsch-build-cycles-2025",
+      "title": "Synergy Research Group — Hyperscale Buildout Cycles 2025",
+      "publisher": "Synergy Research Group",
+      "url": "https://www.srgresearch.com/",
+      "accessed": "2026-04-17",
+      "vintage": 2025,
+      "fields": ["m9.permittingMonths", "m9.constructionMonths"]
+    },
+    {
+      "id": "jll-dc-investment-h2-2025",
+      "title": "JLL Global Data Center Investment H2 2025",
+      "publisher": "JLL",
+      "url": "https://www.jll.com/en-us/insights/research",
+      "accessed": "2026-04-17",
+      "vintage": 2025,
+      "fields": ["m9.pricePerMW", "m9.preLeaseRate"]
+    },
+    {
       "id": "internal-estimate-2026",
       "title": "Internal estimate — DC Control Tower v1.0",
       "publisher": "DC Control Tower (this project)",

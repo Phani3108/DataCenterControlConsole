@@ -64,12 +64,30 @@ export function Footer() {
               </Typography>
               <Typography
                 component={Link}
-                href="/#architecture"
+                href="/docs/developer"
                 variant="caption"
                 color="text.secondary"
                 sx={{ textDecoration: "none", "&:hover": { color: "primary.light" } }}
               >
-                Architecture
+                Developer guide
+              </Typography>
+              <Typography
+                component={Link}
+                href="/docs/api"
+                variant="caption"
+                color="text.secondary"
+                sx={{ textDecoration: "none", "&:hover": { color: "primary.light" } }}
+              >
+                API reference
+              </Typography>
+              <Typography
+                component={Link}
+                href="/settings"
+                variant="caption"
+                color="text.secondary"
+                sx={{ textDecoration: "none", "&:hover": { color: "primary.light" } }}
+              >
+                Settings
               </Typography>
             </Stack>
           </Stack>

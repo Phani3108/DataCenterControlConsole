@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ThemeRegistry } from "@/components/ThemeRegistry";
+import { TopNav } from "@/components/shared/TopNav";
 
 export const metadata: Metadata = {
   title: "DC Control Tower · DAMAC Digital",
   description:
-    "Unified AI command center for DAMAC Digital — site intelligence, capacity matching, ops control, and sovereignty compliance across 4,000+ MW of planned AI data-center capacity.",
+    "AI command center for DAMAC Digital — RFP to runtime to capex. Nine multi-agent modules across the AI-capacity P&L.",
 };
 
 export default function RootLayout({
@@ -13,7 +14,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <ThemeRegistry>
+          <TopNav />
+          {children}
+        </ThemeRegistry>
       </body>
     </html>
   );
